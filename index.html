@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b55"><link rel="manifest" href="manifest.webmanifest">
+<title>IC (Indian Class) Medico</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div><strong>IC (Indian Class) Medico</strong><small>Offline Pharmacy Manager</small></div><span id="connection">Offline-ready</span></header>
+<main>
+<section id="setup" class="panel hidden">
+<h1>Set up pharmacy vault</h1><p>Create the Owner account. This password protects the encrypted database. Keep it safe.</p>
+<label>Owner username<input id="ownerName" value="admin" autocomplete="username"></label>
+<label>Owner password (12+ characters)<input id="ownerPass" type="password" autocomplete="new-password"></label>
+<label>Confirm password<input id="ownerPass2" type="password"></label>
+<button id="createOwner">Create secure vault</button><p class="hint">A lost password cannot be recovered. Keep a separate copy of your encrypted backup.</p>
+</section>
+<section id="login" class="panel hidden">
+<h1>Sign in</h1><label>Username<input id="loginName" autocomplete="username"></label>
+<label>Password<input id="loginPass" type="password" autocomplete="current-password"></label>
+<button id="loginBtn">Unlock and sign in</button><p id="loginError" class="error"></p>
+</section>
+<section id="app" class="hidden">
+<div class="toolbar"><div>Signed in: <b id="who"></b> <span id="role"></span></div><button class="secondary" id="logout">Lock / Sign out</button></div>
+<nav id="nav">
+<button data-tab="billing" class="active">Billing</button><button data-tab="medicines">Medicines</button><button data-tab="history">Bills</button><button data-tab="settings" class="admin-only">Admin & Backup</button>
+</nav>
+<section id="billing" class="tab panel">
+<h2>New bill</h2><div class="grid2"><label>Bill type<select id="billType"><option value="simple">Simple pharmacy bill</option><option value="gst">GST tax invoice</option></select></label><label>Customer name<input id="customer" placeholder="Walk-in customer"></label></div>
+<div class="grid2"><label>Medicine<select id="billMedicine"></select></label><label>Quantity<input id="billQty" type="number" min="1" value="1"></label></div>
+<button id="addLine" class="secondary">Add medicine to bill</button><div id="cart"></div>
+<div class="grid2"><label>Discount (₹)<input id="discount" type="number" min="0" value="0"></label><label>Payment<select id="payment"><option>Cash</option><option>UPI</option><option>Card</option><option>Credit</option></select></label></div>
+<button id="saveBill">Save bill</button><p id="billMessage" class="hint"></p>
+</section>
+<section id="medicines" class="tab panel hidden">
+<h2>Medicine stock</h2><div id="stockList"></div>
+<div class="admin-only"><h3>Add / update medicine (Admin only)</h3>
+<div class="grid2"><label>Medicine name<input id="medName"></label><label>Batch number<input id="medBatch"></label>
+<label>Expiry date<input id="medExpiry" type="date"></label><label>Quantity<input id="medStock" type="number" min="0"></label>
+<label>MRP per unit (₹)<input id="medPrice" type="number" min="0" step="0.01"></label><label>HSN code<input id="medHsn"></label>
+<label>GST rate (%)<input id="medGst" type="number" min="0" max="100" step="0.01" value="0"></label></div>
+<button id="saveMedicine">Save medicine</button></div>
+</section>
+<section id="history" class="tab panel hidden"><h2>Bill history</h2><div id="billList"></div><p class="hint">Staff can view bills but cannot edit or cancel them. Admin changes are recorded in the audit log.</p></section>
+<section id="settings" class="tab panel hidden">
+<h2>Admin settings</h2><h3>Pharmacy invoice details</h3>
+<div class="grid2"><label>Pharmacy name<input id="shopName" value="IC (Indian Class) Medico"></label><label>GSTIN<input id="gstin" placeholder="Enter GSTIN if registered"></label>
+<label>Address<input id="shopAddress"></label><label>State<input id="shopState" value="Uttar Pradesh"></label><label>Phone<input id="shopPhone"></label></div><button id="saveBusiness" class="secondary">Save business details</button>
+<h3>Create staff account</h3><div class="grid2"><label>Staff username<input id="staffName"></label><label>Temporary password (12+ characters)<input id="staffPass" type="password"></label></div><button id="addStaff">Create staff account</button><p id="staffMessage" class="hint"></p>
+<h3>Encrypted backup</h3><p>Exports the complete encrypted vault. The file cannot be read without a valid account password.</p><button id="exportBackup">Download encrypted backup</button>
+<label>Restore encrypted backup<input id="importBackup" type="file" accept=".icmedico,application/json"></label><p id="backupMessage" class="hint"></p>
+<h3>Audit history</h3><div id="auditList"></div>
+</section>
+</section>
+</main><footer>Local device storage • No cloud sync • Keep encrypted backups safe</footer>
+<script src="app.js"></script>
+</body></html>
